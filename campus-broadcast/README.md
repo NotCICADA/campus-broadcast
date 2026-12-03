@@ -4,10 +4,9 @@
 
 ## 启动
 
-需要 Node.js 20 或更新版本。在 PowerShell 中运行：
+需要 Node.js 20 或更新版本。仓库可以解压到任意盘符和目录。进入同时包含 `package.json` 和 `server.js` 的内层 `campus-broadcast` 文件夹，在资源管理器地址栏输入 `cmd` 并回车，然后运行：
 
 ```powershell
-Set-Location D:\王者荣耀\campus-broadcast
 npm start
 ```
 
