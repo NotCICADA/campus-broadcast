@@ -1,0 +1,54 @@
+.bp-stats-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.bp-stats-team{padding:16px;border:1px solid #38516a;border-radius:8px;min-width:0}.bp-stats-team[data-side=red]{border-color:#704352}.bp-stats-team label{display:block;margin:10px 0}.bp-stats-team select{width:100%;display:block;margin-top:6px}.stats-preview{padding:12px;margin:12px 0;background:#0b1320;min-height:65px}.stats-preview strong{font-size:24px;color:#f5dca3}.stats-preview small{display:block;margin-top:6px;color:#a5b5c8}.stats-auto{display:flex;align-items:center;gap:8px;margin-bottom:12px}.stats-auto input{width:auto}.stats-import-preview{padding:16px;background:#17263b;margin-top:12px}.stats-table{max-height:260px;overflow:auto;margin:12px 0}.stats-table table{width:100%}.stats-table th,.stats-table td{text-align:left;padding:7px}.bp-stats-controls a{color:#aad9ff}
+.draft-stage .draft-ban-row{position:relative}.draft-stage .draft-ban-row>.draft-ban{transition:opacity .25s ease}.draft-stage .draft-ban-row.stats-visible>.draft-ban{opacity:0}
+.bp-stat-card {
+  --bp-stat-portrait-size: 52px;
+  position: absolute;
+  inset: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  direction: ltr;
+  color: #fff;
+}
+.draft-ban-row.red .bp-stat-card { flex-direction: row-reverse; text-align: right; }
+.stats-visible > .bp-stat-card { opacity: 1; transform: translateY(0); }
+.bp-stat-main { flex: 1; min-width: 0; }
+.bp-stat-main span { display: block; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; color: #dfebf5; }
+.bp-stat-values { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-top: 2px; }
+.draft-ban-row.red .bp-stat-values { flex-direction: row-reverse; }
+.bp-stat-value { flex: 1; min-width: 0; container-type: inline-size; }
+.bp-stat-values strong { font-size: min(38px, 30cqi); line-height: 1.05; color: #ffe7b0; white-space: nowrap; }
+.bp-stat-card:has(.bp-stat-heroes) strong { font-size: min(28px, 30cqi); }
+.bp-stat-values .no-rate strong { font-size: min(24px, 24cqi); }
+.bp-stat-values small { flex: none; max-width: 40%; font-size: 13px; color: #c3cbd7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-stat-heroes { display: flex; flex: none; gap: 4px; }
+.bp-stat-heroes img {
+  display: block;
+  box-sizing: border-box;
+  width: var(--bp-stat-portrait-size);
+  height: var(--bp-stat-portrait-size);
+  object-fit: cover;
+  object-position: center 22%;
+  border: 1px solid #ffffff50;
+}
+@media (max-width: 1450px) {
+  .bp-stat-card { --bp-stat-portrait-size: 45px; inset-inline: 8px; gap: 6px; }
+  .bp-stat-main span, .bp-stat-values small { font-size: 12px; }
+}
+@media(max-width:900px){.bp-stats-columns{grid-template-columns:1fr}}
+.bp-stats-controls select{padding:9px 10px;border:1px solid #3c4c65;border-radius:6px;background:#0c1523;color:#edf3ff;font:inherit}.bp-stats-controls input[type=file]{margin:10px 0;color:#c4d0e1}.bp-stats-controls input::file-selector-button{padding:8px 12px;border:1px solid #3c4c65;border-radius:6px;background:#24354e;color:#edf3ff;margin-right:10px}
+@media(prefers-reduced-motion:reduce){.bp-stat-card,.draft-stage .draft-ban-row>.draft-ban{transition:none}}
+.stats-search { display:block; width:100%; margin-top:6px; }
+.stats-records { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr)); gap:6px; max-height:260px; overflow:auto; }
+.stats-record { display:flex; align-items:center; gap:8px; text-align:left; padding:6px; background:#152030; border:1px solid #415067; border-radius:6px; color:#f0f3f8; }
+.stats-record[hidden] { display:none; }
+.stats-record[aria-pressed=true] { border-color:#e2c286; background:#363127; }
+.stats-record small { display:block; color:#c1cbd6; margin-top:3px; }
+.stats-images { display:inline-flex; gap:3px; vertical-align:middle; }
+.stats-images:not(:empty) { margin-right:5px; }
+.stats-portrait { width:36px; height:36px; border-radius:4px; object-fit:cover; object-position:center 22%; }

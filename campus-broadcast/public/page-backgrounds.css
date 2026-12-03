@@ -1,0 +1,16 @@
+.intermission{background:linear-gradient(135deg,rgba(5,9,16,.94),rgba(17,23,37,.88)) !important}
+.brand-transition{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 60% 45%,#bd394e 0%,#8e172b 43%,#270d19 100%);transform:translateX(100%);will-change:transform;contain:paint}
+.brand-transition::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(156deg,transparent 0 32px,#fff2 33px 34px,transparent 35px 66px);opacity:.34;transform:skewX(-14deg)}
+.brand-transition::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 45%,#ffffff28 49%,#fff0 53%);animation:brand-shine 1.65s linear both}
+.brand-transition-wordmark{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font:900 clamp(78px,14vw,300px)/1 system-ui;letter-spacing:-.065em;white-space:nowrap;color:#ffffff19}
+.brand-transition-mark{position:relative;z-index:2;width:min(30vw,340px);aspect-ratio:1;overflow:hidden;filter:drop-shadow(0 12px 26px #13040bcc)}
+.brand-transition-mark img{display:block;width:373%;max-width:none;height:100%;filter:brightness(0) invert(1)}
+@keyframes brand-shine{0%,25%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+.draft-ban-row.red{direction:ltr;justify-content:right}.draft-ban-row.red>*{direction:ltr}
+.team-swap-motion .side-card:first-child,.team-swap-motion .intermission-score .blue{animation:swap-from-right .85s cubic-bezier(.2,.75,.2,1) both}
+.team-swap-motion .side-card.red,.team-swap-motion .intermission-score .red{animation:swap-from-left .85s cubic-bezier(.2,.75,.2,1) both}
+.team-swap-motion .versus,.team-swap-motion .intermission-score em{animation:swap-center .85s ease both}
+@keyframes swap-from-right{from{opacity:.25;transform:translateX(110%) scale(.94);filter:blur(10px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@keyframes swap-from-left{from{opacity:.25;transform:translateX(-110%) scale(.94);filter:blur(10px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@keyframes swap-center{0%,45%{opacity:.35;transform:scale(.75)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.team-swap-motion .side-card,.team-swap-motion .intermission-score>*{animation:none!important}}

@@ -1,0 +1,60 @@
+.result{width:100vw;height:100vh;background:linear-gradient(135deg,rgba(5,9,16,.94),rgba(17,23,37,.88));overflow:hidden}
+.result-strip{display:grid;grid-template-columns:minmax(360px,1fr) 290px minmax(360px,1fr);align-items:center;width:100%;min-height:130px;padding:0 4.4vw;border-top:1px solid rgba(245,248,255,.10);border-bottom:2px solid rgba(225,178,88,.24);background:linear-gradient(100deg,#222f61 0%,#101b3e 43%,#111a3c 57%,#101733 100%);box-shadow:0 8px 32px rgba(0,0,0,.46);color:#fff;font-variant-numeric:tabular-nums}
+.result-side{display:flex;align-items:center;gap:32px;min-width:0}.result-side.red{justify-content:flex-end;text-align:right}.result-side strong{font-size:clamp(42px,4.2vw,74px);font-weight:900;letter-spacing:-.08em}.result-side.winner strong{color:#ffe1a1}.result-side.loser strong{color:#b8bcc9}.result-side b{overflow:hidden;font-size:clamp(22px,2.05vw,38px);text-overflow:ellipsis;white-space:nowrap}.result-series{display:flex;align-items:center;justify-content:center;gap:25px;font-size:68px;font-weight:900;color:#fff8e9}.result-series b{min-width:55px;text-align:center}.result-series em{font-style:normal;color:#f2dcaa}
+@media(max-width:900px){.result-strip{grid-template-columns:1fr 150px 1fr;min-height:92px;padding:0 20px}.result-side{gap:12px}.result-side strong{font-size:32px}.result-side b{font-size:19px}.result-series{gap:10px;font-size:44px}}
+/* Keep the original result strip, with the winning side's backdrop and outlined name. */
+.result.result-classic{position:relative;isolation:isolate}
+.result-classic.blue{background:radial-gradient(ellipse at 35% 48%,#123c65 0%,#0c2137 40%,#090d17 82%)}
+.result-classic.red{background:radial-gradient(ellipse at 65% 48%,#651d37 0%,#301222 40%,#0e0c17 82%)}
+.result-name-echo{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-6deg);width:max-content;max-width:110vw;overflow:hidden;white-space:nowrap;pointer-events:none;font-size:15vw;font-weight:900;line-height:1.25;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #e7cb9820;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.result-classic .result-strip{position:relative;z-index:1}
+/* Restrained accents on the original result strip. */
+.result-side.winner strong,.result-side.loser strong{font-weight:900;letter-spacing:-.04em;transform:skewX(-6deg)}
+.result-side.winner strong{color:#ffe3ac}
+.result-series b{color:#f3f0e8}
+.result-classic.blue .result-series b:first-child,.result-classic.red .result-series b:last-child{color:#ffe3ac}
+.result-side b{position:relative}
+.result-side.winner b::after{content:attr(data-name);position:absolute;inset:0;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(110deg,transparent 43%,#efc679 47%,#fff8e7 50%,#efc679 53%,transparent 57%) 150% 0/300% 100% no-repeat;background-clip:text;-webkit-background-clip:text;opacity:0;animation:result-winner-name-sweep 9s 4.4s linear infinite}
+.result-enter .result-strip::before{content:"";position:absolute;z-index:2;left:0;bottom:-2px;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent 40%,#ffe6a844 46%,#fff5d9cc 50%,#ffe6a844 54%,transparent 60%);opacity:0;animation:result-edge-sweep 1.1s 2.8s ease-in-out both}
+.result-enter{--result-edge-start:-100%;--result-edge-end:100%}
+.result-enter .result-strip::after{content:"";position:absolute;z-index:2;bottom:-2px;width:50%;height:2px;pointer-events:none;box-shadow:0 0 6px #ffd5830d;animation:result-edge-settle .5s 3.65s ease-out both}
+.result-enter.blue .result-strip::after{left:0;background:linear-gradient(90deg,#ffe2a84d,#ffe2a820 55%,transparent)}
+.result-enter.red .result-strip::after{right:0;background:linear-gradient(270deg,#ffe2a84d,#ffe2a820 55%,transparent)}
+/* A single entrance: stepped outline growth, solid winner name, then the original strip. */
+.result-intro-outline{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-6deg);width:max-content;max-width:110vw;overflow:hidden;white-space:nowrap;pointer-events:none;font-size:15vw;font-weight:900;line-height:1.25;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #ffe3a680;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);opacity:0}
+.result-intro{position:absolute;z-index:2;inset:0;display:grid;place-content:center;pointer-events:none;opacity:0;visibility:hidden}
+.result-intro small{position:absolute;bottom:calc(50% + 6.2vw);left:0;right:0;font:italic 800 1.15vw/1.5 Arial,sans-serif;letter-spacing:.5em;padding-left:.5em;color:#d8ba82}
+.result-intro-name{position:relative;padding:.15em .2em;font-size:var(--result-intro-size);font-weight:900;line-height:1.35;letter-spacing:-.04em;white-space:nowrap;transform:skewX(-6deg);color:#fff0c8;text-shadow:0 0 2vw #eac37530}
+.result-intro-shine{position:absolute;inset:0;padding:inherit;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background:linear-gradient(110deg,transparent 43%,#e4ad57 47%,#fff 50%,#e4ad57 53%,transparent 57%) 150% 0/300% 100% no-repeat;background-clip:text;-webkit-background-clip:text;opacity:0}
+.result-enter .result-name-echo{animation:result-outline-grow 1.65s both}
+.result-enter .result-intro-outline{animation:result-outline-grow 1.65s both,result-outline-fade 2.8s both}
+.result-enter .result-intro{animation:result-name-arrive 2.8s both}
+.result-enter .result-intro-shine{animation:result-name-glint .7s 1.45s both}
+.result-enter .result-strip{z-index:3;animation:result-strip-open .7s 2.1s cubic-bezier(.22,1,.36,1) both}
+.result-enter .result-strip>div{animation:result-strip-copy .5s 2.3s ease-out both}
+.result-entry-held *,.result-entry-held *::before,.result-entry-held *::after{animation-play-state:paused!important}
+@keyframes result-outline-grow{
+  0%{opacity:0;transform:translate(-50%,-50%) skewX(-6deg) scale(.42);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  24%{opacity:1;transform:translate(-50%,-50%) skewX(-6deg) scale(.62)}
+  30%{transform:translate(-50%,-50%) skewX(-6deg) scale(.62);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  56%{transform:translate(-50%,-50%) skewX(-6deg) scale(.81)}
+  62%{transform:translate(-50%,-50%) skewX(-6deg) scale(.81);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  100%{opacity:1;transform:translate(-50%,-50%) skewX(-6deg) scale(1)}
+}
+@keyframes result-outline-fade{0%{opacity:0}12%,38%{opacity:.75}60%{opacity:.35}100%{opacity:0}}
+@keyframes result-name-arrive{
+  0%,40%{opacity:0;visibility:visible;transform:scale(.94)}
+  53%,75%{opacity:1;visibility:visible;transform:scale(1);animation-timing-function:ease-in-out}
+  92%,100%{opacity:0;visibility:hidden;transform:scale(1.025)}
+}
+@keyframes result-name-glint{0%{opacity:0;background-position:150% 0}15%,85%{opacity:1}100%{opacity:0;background-position:-50% 0}}
+@keyframes result-strip-open{from{clip-path:inset(-40px 50%)}to{clip-path:inset(-40px 0)}}
+@keyframes result-strip-copy{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes result-edge-sweep{0%{opacity:0;transform:translateX(var(--result-edge-start))}15%,85%{opacity:1}100%{opacity:0;transform:translateX(var(--result-edge-end))}}
+@keyframes result-edge-settle{from{opacity:0}to{opacity:1}}
+@keyframes result-winner-name-sweep{0%{opacity:0;background-position:150% 0}2%,12%{opacity:1}15%,100%{opacity:0;background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){
+  .result-enter *,.result-enter *::before,.result-enter *::after{animation:none!important}
+  .result-enter .result-strip::before,.result-side.winner b::after{display:none}
+  .result-intro,.result-intro-outline{display:none}
+}

@@ -1,0 +1,53 @@
+/* Five shared role rows keep both rosters aligned, independent of ID length. */
+.intro.intro-arena{--intro-head:16vh;--intro-row:8.4vh;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;width:100vw;height:100vh;min-height:0;padding:5.5vh 6vw 4vh;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 4% 65%,#123c605c,transparent 55%),radial-gradient(ellipse at 96% 65%,#651e3859,transparent 55%),linear-gradient(120deg,#0a1523,#141824 53%,#21141e);color:#f3f6ff}
+.intro-grid-texture{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 9vw,#b0c5e507 9.03vw 9.09vw,transparent 9.12vw 18vw),linear-gradient(#b0c5e506 1px,transparent 1px);background-size:auto,100% 6vh;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);pointer-events:none}
+.intro-ambient{position:absolute;z-index:-1;top:20%;width:35vw;height:68vh;opacity:.3;filter:blur(70px);pointer-events:none;animation:intro-atmosphere 14s ease-in-out infinite alternate}
+.intro-ambient.blue{left:-25vw;background:#087acc;transform:rotate(-25deg)}
+.intro-ambient.red{right:-25vw;background:#d93461;transform:rotate(25deg);animation-delay:-7s}
+.intro-masthead{display:flex;align-items:center;justify-content:flex-end;min-height:11.5vh;gap:3vw;padding-bottom:2vh;border-bottom:1px solid #b7c8e32b;animation:intro-detail-enter .65s both}
+.intro-eyebrow{display:block;color:#b6c4d8;font:700 .83vw/1.2 system-ui;letter-spacing:.34em}
+.intro-masthead h1{margin:.8vh 0 0;font-size:3.2vw;line-height:1.2;font-weight:900;letter-spacing:.13em}
+.intro-event{max-width:59%;text-align:right;display:grid;gap:1vh}
+.intro-event strong{font-size:1.3vw;font-weight:600;line-height:1.35;overflow-wrap:anywhere;color:#d6dce8}
+.intro-event>span{font-size:1vw;letter-spacing:.1em;color:#cfb787}
+.intro-lineup{display:grid;grid-template-columns:minmax(0,1fr) 10vw minmax(0,1fr);column-gap:1.7vw;align-items:start;width:100%;margin:1vh 0}
+.intro-team{--team-accent:#6acaff;--team-rgb:71,163,233;--entry-offset:-3vw;position:relative;min-width:0}
+.intro-team.red{--team-accent:#ff859c;--team-rgb:237,79,116;--entry-offset:3vw}
+.intro-team-heading{position:relative;display:flex;flex-direction:column;justify-content:center;height:var(--intro-head);padding:0 2.2vw;overflow:hidden;background:linear-gradient(115deg,rgba(var(--team-rgb),.16),rgba(var(--team-rgb),.025));border-top:2px solid var(--team-accent);clip-path:polygon(0 0,calc(100% - 1.4vw) 0,100% 1.4vw,100% 100%,0 100%);animation:intro-team-enter .8s .1s both}
+.intro-team.red .intro-team-heading{text-align:right;background:linear-gradient(245deg,rgba(var(--team-rgb),.16),rgba(var(--team-rgb),.025));clip-path:polygon(1.4vw 0,100% 0,100% 100%,0 100%,0 1.4vw)}
+.intro-team-heading>small{font:700 .8vw/1.3 system-ui;letter-spacing:.24em;color:var(--team-accent)}
+.intro-team-heading h2{margin:1vh 0 1.4vh;font-size:3.4vw;font-weight:900;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.intro-team-heading h2.compact{font-size:2vw}
+.intro-heading-line{width:3.2vw;height:3px;background:var(--team-accent);box-shadow:0 0 15px rgba(var(--team-rgb),.3)}
+.intro-team.red .intro-heading-line{align-self:flex-end}
+.intro-roster,.intro-role-list{display:grid;grid-template-rows:repeat(5,var(--intro-row))}
+.intro-player{position:relative;display:grid;grid-template-columns:minmax(0,1fr) .5vw;align-items:center;gap:1.2vw;padding:0 2.2vw;border-bottom:1px solid rgba(var(--team-rgb),.2);background:linear-gradient(90deg,rgba(var(--team-rgb),.06),rgba(var(--team-rgb),.025));animation:intro-team-enter .7s calc(.22s + var(--row)*.09s) both}
+.intro-player:nth-child(even){background:linear-gradient(90deg,rgba(var(--team-rgb),.1),rgba(var(--team-rgb),.035))}
+.intro-team.red .intro-player{grid-template-columns:.5vw minmax(0,1fr);text-align:right}
+.intro-team.red .intro-player-number{grid-column:3;grid-row:1}.intro-team.red .intro-player-name{grid-column:2;grid-row:1}.intro-team.red .intro-player-tick{grid-column:1;grid-row:1}
+.intro-player-number{font:500 1vw/1 system-ui;color:var(--team-accent);opacity:.6;font-variant-numeric:tabular-nums}
+.intro-player-name{min-width:0;font-size:2.05vw;line-height:1.22;font-weight:700;letter-spacing:.025em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.intro-player-name.long{font-size:1.55vw}.intro-player-name.extra-long{font-size:1.25vw}
+.intro-player.pending .intro-player-name{color:#8493a7;font-weight:400}
+.intro-player-tick{height:1.4vh;width:2px;background:var(--team-accent);opacity:.7}
+.intro-team.blue .intro-player-tick{justify-self:end}
+.intro-duel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;height:var(--intro-head);animation:intro-detail-enter .85s .15s both}
+.intro-duel span{font:600 .6vw/1 system-ui;letter-spacing:.2em;color:#a2acbb;white-space:nowrap}
+.intro-duel strong{display:block;width:100%;font:italic 900 5.1vw/1.3 system-ui;letter-spacing:-.06em;padding:.08em .2em;text-align:center;white-space:nowrap;background:linear-gradient(145deg,#fff9e8,#c8ab73);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #0004)}
+.intro-role{position:relative;display:flex;align-items:center;justify-content:center;gap:.8vw;mix-blend-mode:screen;animation:intro-detail-enter .65s calc(.3s + var(--row)*.09s) both}
+.intro-role::before,.intro-role::after{content:"";position:absolute;top:50%;width:1.6vw;height:1px;background:linear-gradient(90deg,transparent,#9aa9be60)}
+.intro-role::before{right:100%}.intro-role::after{left:100%;transform:rotate(180deg)}
+.intro-role b{width:3.7vw;font-size:1.15vw;letter-spacing:.06em;color:#e3d8c4;font-weight:600;white-space:nowrap}
+.intro-role .matchup-role-icon{width:1.9vw;height:1.9vw;opacity:.9}
+.intro-footer{display:flex;align-items:center;gap:1.8vw;color:#8796ac;animation:intro-detail-enter .8s .6s both}
+.intro-footer>span:first-child{font:600 .68vw/1.3 system-ui;letter-spacing:.2em}
+.intro-footer-rule{height:1px;flex:1;background:linear-gradient(90deg,#76bcf246,#ffffff12,#ff748e46)}
+.intro-footer b{font-size:.92vw;letter-spacing:.17em;font-weight:500;color:#b9c2d1}
+.intro-arena.team-swap-motion .intro-team.blue{animation:swap-from-right .85s cubic-bezier(.2,.75,.2,1) both}
+.intro-arena.team-swap-motion .intro-team.red{animation:swap-from-left .85s cubic-bezier(.2,.75,.2,1) both}
+.intro-arena.team-swap-motion .intro-team-heading,.intro-arena.team-swap-motion .intro-player{animation:none}
+.intro-arena.team-swap-motion .intro-duel{animation:swap-center .85s ease both}
+@keyframes intro-team-enter{from{opacity:0;transform:translateX(var(--entry-offset))}to{opacity:1;transform:translateX(0)}}
+@keyframes intro-detail-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-atmosphere{to{opacity:.48;translate:0 -3vh}}
+@media(prefers-reduced-motion:reduce){.intro-arena *{animation:none!important}}

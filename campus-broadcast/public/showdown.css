@@ -1,0 +1,115 @@
+/* Private operator console. */
+.showdown-console-head{border-top:3px solid #efd38e!important;background:linear-gradient(120deg,#172035,#33292a)!important}
+.showdown-console-head h2{font-size:30px;margin:8px 0}.showdown-console-head p{color:#c7ccd7}
+.showdown-status{color:#f6d78e;font-weight:700;margin:14px 0}
+.showdown-rosters{display:grid;grid-template-columns:1fr 1fr;gap:24px}.showdown-roster{min-width:0}
+.showdown-roster header{display:flex;align-items:center;justify-content:space-between}.showdown-roster.blue header{color:#78c6ff}.showdown-roster.red header{color:#ff8f98}
+.showdown-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.showdown-slot{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:12px 4px!important}
+.showdown-slot.selected{outline:2px solid #efd38e;background:#433a26!important}.showdown-slot img,.showdown-slot i{width:100%;height:105px;object-fit:cover;object-position:top;display:grid;place-items:center;background:#ffffff08}
+.showdown-slot b,.showdown-slot small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.showdown-slot small{font-size:11px;color:#9eadc7}.showdown-slot:disabled{opacity:.75}
+#showdown-countdown-form{display:flex;align-items:center;gap:12px}#showdown-countdown-form input{width:90px}
+.showdown-music-readout { display:flex; align-items:baseline; gap:12px; color:#aebed1; font-variant-numeric:tabular-nums; }
+#showdown-music-position { font:700 34px monospace; color:#efd38e; }
+#showdown-music-progress { display:block; width:100%; height:8px; margin-top:10px; accent-color:#efd38e; }
+#showdown-search{margin:16px 0;width:min(100%,400px)}#showdown-gallery{max-height:420px;overflow:auto}#showdown details p{line-height:1.8}
+@media(max-width:1100px){.showdown-rosters{grid-template-columns:1fr}}
+
+/* The public scene always fills the OBS canvas, including its own dark base. */
+.showdown-screen{box-sizing:border-box;position:relative;isolation:isolate;width:100vw;height:100vh;overflow:hidden;color:#f8f4ee;font-family:"Microsoft YaHei",system-ui,sans-serif;background:#111923}
+.showdown-lines{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(153deg,transparent 0 82px,#ffffff09 83px 84px);opacity:.45;pointer-events:none}
+.showdown-stage-ghost{position:fixed!important;inset:0!important;z-index:52!important;pointer-events:none!important;animation:showdown-ghost-out .55s ease both!important}
+@keyframes showdown-ghost-out{0%,18%{opacity:1}100%{opacity:0}}
+.showdown-screen:not(.showdown-no-enter){animation:showdown-scene-in .55s ease-out both}
+@keyframes showdown-scene-in{from{opacity:.7}to{opacity:1}}
+
+/* Before confirmation, only the score is visible. Confirmation replaces it with 20 seconds. */
+.showdown-preview{background:radial-gradient(circle at 13% 62%,#1454868c,transparent 45%),radial-gradient(circle at 85% 63%,#8f284787,transparent 45%),linear-gradient(125deg,#0b1422,#201c29 55%,#21111f);display:flex;flex-direction:column;align-items:center}
+.showdown-preview-teams{position:relative;z-index:1;width:min(92vw,2000px);margin:auto 0;display:grid;grid-template-columns:1fr minmax(230px,25vw) 1fr;gap:2vw;align-items:center;text-align:center}
+.showdown-preview-teams section{min-width:0;padding:25px 1vw}
+.showdown-preview-teams h2{font-size:clamp(28px,2.8vw,66px);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:18px 0}
+.showdown-preview-center{display:flex;flex-direction:column;gap:8px;align-items:center}.showdown-preview-center strong{white-space:nowrap;font:900 clamp(72px,9.5vw,210px)/1 system-ui;color:#fff0c4;text-shadow:0 0 40px #ffad6242}.showdown-preview-center strong em{font-size:.45em;font-style:normal;color:#d1ac77}
+.showdown-preview-score{display:flex;align-items:center;justify-content:center;gap:.22em;font-variant-numeric:tabular-nums}
+.showdown-preview-score>em{display:block;line-height:1;transform:translateY(-.08em)}
+.showdown-preview-title{position:absolute;left:10%;right:10%;top:7vh;text-align:center}
+.showdown-preview-title small{position:relative;z-index:1;display:block;margin:0 0 1.1vh;color:#e9d6aa;font:italic 900 clamp(18px,1.65vw,36px)/1.15 "Arial Black","Segoe UI",sans-serif;letter-spacing:.13em}
+.showdown-preview-title-art{position:relative;isolation:isolate;display:grid;place-items:center}
+.showdown-preview-title h1{position:relative;z-index:1;display:inline-block;margin:0;padding:0 .12em .06em;font-size:clamp(64px,6.6vw,154px)}
+/* Keep title glyphs un-stroked: their overlapping contours otherwise show internal boxes. */
+.showdown-display-title{position:relative;isolation:isolate;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.18;font-weight:900;letter-spacing:.065em;text-indent:.065em;transform:skewX(-11deg);color:#ffedbf;-webkit-text-stroke:0;text-shadow:none;filter:none}
+.showdown-title-ink{position:relative;z-index:1;background:linear-gradient(165deg,#fffbed 12%,#ffedbf 60%,#f3d79e 100%);color:transparent;background-clip:text;-webkit-text-stroke:0}
+/* Cache the fixed gold/magenta glow; only opacity breathes, never the blur or title. */
+.showdown-title-glow{display:none;position:absolute;inset:0;z-index:0;box-sizing:border-box;padding:inherit;color:#fff0cb;-webkit-text-stroke:0;pointer-events:none;opacity:.08;filter:drop-shadow(-.05em -.025em .045em #ffd84de6) drop-shadow(.06em .02em .06em #e347e0c2) drop-shadow(-.12em .035em .075em #f04d7299) drop-shadow(.1em -.045em .065em #efff598f)}
+.showdown-preview .showdown-title-glow,.showdown-final-art .showdown-title-glow{display:block;will-change:opacity;animation:showdown-title-breathe 5.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes showdown-title-breathe{0%,100%{opacity:.08}50%{opacity:.9}}
+.showdown-preview-wordmark{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-8deg);width:max-content;white-space:nowrap;font:900 clamp(100px,13.5vw,360px)/.95 "Arial Black","Segoe UI",sans-serif;letter-spacing:-.055em;color:transparent;-webkit-text-stroke:1.5px #e4cfab26;pointer-events:none;user-select:none}
+/* The last ten seconds animate locally; the scene and team names stay mounted. */
+.showdown-countdown-orbit{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(220px,25vw,540px);aspect-ratio:1;--countdown-color:#f7ce81}
+.showdown-countdown-orbit::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ffac582b,transparent 68%);opacity:0;transition:opacity .5s}
+.showdown-countdown-ring{position:absolute;inset:4%;width:92%;height:92%;overflow:visible;transform:rotate(-90deg);opacity:0;transition:opacity .5s;filter:drop-shadow(0 0 7px #ffbd5f55)}
+.showdown-countdown-ring circle{fill:none;stroke-width:1}
+.showdown-countdown-ring .showdown-countdown-track{stroke:#f2d59f33}
+.showdown-countdown-ring .showdown-countdown-progress{stroke:var(--countdown-color);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--showdown-countdown-progress,1)*100);transition:stroke .4s,stroke-dashoffset .1s linear}
+.showdown-countdown-ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f1cf9488 0deg 1deg,transparent 1deg 10deg);mask:radial-gradient(circle,transparent 68%,#000 68.4% 69.2%,transparent 69.6%);opacity:0;transition:opacity .5s}
+.showdown-countdown-shockwave{position:absolute;inset:6%;border:1px solid var(--countdown-color);border-radius:50%;box-shadow:0 0 18px #ffb04c22,inset 0 0 18px #ffb04c22;opacity:0;pointer-events:none}
+#showdown-reveal-clock{position:relative;z-index:1;font-variant-numeric:tabular-nums;transition:color .4s,text-shadow .4s}
+.showdown-countdown-final .showdown-countdown-orbit::before{opacity:1}
+.showdown-countdown-final .showdown-countdown-ring{opacity:1}
+.showdown-countdown-final .showdown-countdown-ticks{opacity:.65;animation:showdown-countdown-orbit 18s linear infinite}
+.showdown-countdown-final #showdown-reveal-clock{color:#fff0c4;text-shadow:0 0 30px #ffc87666,0 0 80px #ff8b3d33}
+.showdown-countdown-critical .showdown-countdown-orbit{--countdown-color:#ff7861}
+.showdown-countdown-critical .showdown-countdown-orbit::before{background:radial-gradient(circle,#fa73462e,transparent 68%)}
+.showdown-countdown-critical #showdown-reveal-clock{color:#ffddaa;text-shadow:0 0 26px #ffad6888,0 0 90px #ed54414d}
+@keyframes showdown-countdown-orbit{to{transform:rotate(360deg)}}
+
+/* Each lane gets its own six-second two-sided hero reveal. */
+.showdown-role-slide{--showdown-role-card-height:29vh;background:radial-gradient(circle at 50% 37%,#572038 0,#1e1422 48%,#100f1a 100%)}
+.showdown-role-halves{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.showdown-role-side{position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 14% 80%,#1670a352,transparent 63%)}
+.showdown-role-side.red{background:radial-gradient(ellipse at 86% 80%,#b82d5059,transparent 63%)}
+.showdown-role-side::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(153deg,transparent 0 92px,#ffffff08 93px 94px);pointer-events:none}
+.showdown-role-seal{position:absolute;z-index:1;left:50%;top:34%;width:min(19vw,290px);aspect-ratio:1;overflow:hidden;transform:translate(-50%,-50%);filter:drop-shadow(0 13px 28px #0009)}
+.showdown-role-seal img{display:block;width:373%;max-width:none;height:100%;filter:brightness(0) invert(1)}
+.showdown-role-card{position:absolute;z-index:2;left:0;right:0;bottom:0;height:var(--showdown-role-card-height);display:flex;align-items:stretch;background:linear-gradient(90deg,#133b5eec,#0e243cea 90%,#112338aa);border-top:2px solid #93d5ff}
+.showdown-role-side.red .showdown-role-card{direction:rtl;background:linear-gradient(270deg,#7d1d38e9,#351325ef 90%,#321724aa);border-color:#ff9faa}
+.showdown-role-art{position:relative;flex:0 0 55%;min-width:0;overflow:hidden;background:#0c182a}
+.showdown-role-art>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.showdown-role-art::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0a0b17dc);pointer-events:none}
+.showdown-role-art strong{position:absolute;z-index:1;left:1.6vw;right:1.6vw;bottom:1.7vh;font-size:clamp(25px,3.1vw,68px);line-height:1.1;color:#fff1dd;text-shadow:0 3px 14px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.showdown-role-side.red .showdown-role-art strong{text-align:right}
+.showdown-role-player{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.6vh;padding:0 1.7vw 3vh;box-sizing:border-box;direction:ltr}
+.showdown-role-side.red .showdown-role-player{align-items:flex-end;text-align:right}
+.showdown-role-player small{max-width:100%;font-size:clamp(12px,1vw,23px);color:#d9d9dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Keep Latin descenders inside the line box and wrap long IDs instead of clipping them. */
+.showdown-role-player b{max-width:100%;box-sizing:border-box;font-size:clamp(22px,2.3vw,52px);line-height:1.35;padding:.05em 0 .12em;color:#fff8e9;white-space:normal;overflow-wrap:anywhere}
+.showdown-role-center{position:absolute;z-index:3;left:50%;top:59%;transform:translateX(-50%);text-align:center;width:38vw;pointer-events:none}
+.showdown-role-center small{display:block;color:#ffeed2;font:italic 900 clamp(15px,1.3vw,29px)/1.2 system-ui;letter-spacing:.08em}
+.showdown-role-center h1{font-size:clamp(45px,5.2vw,112px);white-space:nowrap;margin:4px 0}
+.showdown-role-lane-icon{position:absolute;z-index:4;left:50%;bottom:calc(var(--showdown-role-card-height)/2);transform:translate(-50%,50%);display:grid;place-items:center;width:7vw;height:7vw;max-height:13vh;mix-blend-mode:screen}
+.showdown-role-lane-icon::before,.showdown-role-lane-icon::after{content:"";position:absolute;top:50%;width:8vw;height:1px;background:linear-gradient(90deg,transparent,#f5ddbb)}
+.showdown-role-lane-icon::before{right:100%}.showdown-role-lane-icon::after{left:100%;transform:rotate(180deg)}
+.showdown-role-lane-icon .matchup-role-icon{width:4.5vw;height:4.5vw;mix-blend-mode:normal}
+.showdown-role-slide:not(.showdown-no-enter) .showdown-role-side.blue .showdown-role-card{animation:showdown-half-left .7s ease-out both}.showdown-role-slide:not(.showdown-no-enter) .showdown-role-side.red .showdown-role-card{animation:showdown-half-right .7s ease-out both}
+@keyframes showdown-half-left{from{transform:translateX(-8%);opacity:.4}to{transform:translateX(0);opacity:1}}@keyframes showdown-half-right{from{transform:translateX(8%);opacity:.4}to{transform:translateX(0);opacity:1}}
+
+/* Two consecutive transitions: center-out typography, then the university seal. */
+.showdown-interlude{background:#4f0d2b}.showdown-interlude-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#f10f57,#aa073d 56%,#49051d);overflow:hidden;animation:showdown-center-spread .8s cubic-bezier(.15,.8,.2,1) both}
+.showdown-interlude-stripes{position:absolute;inset:-20%;background:repeating-linear-gradient(145deg,transparent 0 55px,#ffffff16 57px 59px);transform:skewX(-12deg)}
+.showdown-interlude-panel small,.showdown-interlude-panel h1,.showdown-interlude-panel p{position:relative;margin:0}.showdown-interlude-panel small{font-size:clamp(24px,3vw,70px);font-weight:900;letter-spacing:.15em}.showdown-interlude-panel h1{font-size:clamp(90px,13vw,310px);letter-spacing:.06em;color:#fff5eb;line-height:1.3}.showdown-interlude-panel p{font-size:clamp(22px,2.2vw,48px);letter-spacing:.2em;color:#ffe3ad}
+@keyframes showdown-center-spread{from{clip-path:inset(0 50% 0 50%);filter:brightness(1.5)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+.showdown-school-curtain{transform:none!important;animation:showdown-seal-in .35s ease-out both;display:grid;place-items:center}.showdown-school-curtain .brand-transition-mark{width:min(30vw,340px)}
+@keyframes showdown-seal-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+/* The final score/pick strip follows BP proportions but has no ban slots. */
+.showdown-final{background:#390b1c}.showdown-final-art{position:absolute;inset:0 0 31vh;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#c9375870,transparent 58%),repeating-linear-gradient(151deg,transparent 0 90px,#ffffff0c 91px 92px),linear-gradient(115deg,#390c1d,#861a3b 51%,#3f0b20)}
+.showdown-final-art::before{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(ellipse at 50% 110%,transparent 0 4vw,#ffffff0a 4.05vw 4.1vw,transparent 4.15vw 7vw);pointer-events:none}
+.showdown-final-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15071155,transparent 24% 76%,#15071155),linear-gradient(to top,#1a0714a0,transparent 40%);pointer-events:none}
+.showdown-final-art h1{position:absolute;left:0;right:0;top:4vh;text-align:center;font-size:clamp(40px,5vw,110px)}
+.showdown-final-logo{position:absolute;width:min(17vw,300px);aspect-ratio:1;left:50%;top:50vh;transform:translate(-50%,-50%);overflow:hidden;filter:drop-shadow(0 15px 24px #0008)}.showdown-final-logo img{display:block;width:373%;max-width:none;height:100%;filter:brightness(0) invert(1)}
+.showdown-final-bar{position:absolute;left:0;right:0;bottom:0;height:31vh;background:linear-gradient(90deg,#09294a,#1b111d 50%,#481525);border-top:3px solid #e7d6ab8c;box-shadow:0 -12px 40px #0008}
+.showdown-final-bar header{height:7.8vh;display:grid;grid-template-columns:1fr minmax(180px,17vw) 1fr;align-items:center;border-bottom:1px solid #ffffff33;padding:0 2vw;box-sizing:border-box}.showdown-final-bar header section{min-width:0;display:flex;gap:1vw;align-items:center;color:#fff}.showdown-final-bar header section.red{justify-content:flex-end}.showdown-final-bar header section b{font-size:clamp(20px,1.8vw,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.showdown-final-bar header section small{color:#9ad4ff}.showdown-final-bar header section.red small{color:#ffa5b1}
+.showdown-final-bar header>div{display:flex;justify-content:center;align-items:center;gap:1vw;font:900 clamp(38px,3.6vw,78px)/1 system-ui;color:#fff4d5}.showdown-final-bar header em{font-style:normal;font-size:.55em}
+.showdown-final-picks{display:grid;grid-template-columns:1fr minmax(120px,15vw) 1fr;height:calc(31vh - 7.8vh);box-sizing:border-box;gap:0}.showdown-final-picks>.blue,.showdown-final-picks>.red{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0}.showdown-final-picks>.red{direction:rtl}.showdown-final-pick{position:relative;min-width:0;overflow:hidden;border-right:1px solid #ffffff23;direction:ltr;background:#0c1521}.showdown-final-pick>img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.showdown-final-pick>div:last-child{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:1.7vh .25vw;background:linear-gradient(0deg,#030713ef,#030713bb 72%,transparent);display:flex;flex-direction:column;gap:.4vh}.showdown-final-pick strong{font-size:clamp(13px,1.15vw,25px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.showdown-final-pick small{font-size:clamp(11px,.75vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6d6c6}.showdown-final-vs{display:grid;place-items:center;font:italic 900 clamp(38px,4vw,88px)/1 system-ui;color:#f5e0ac;background:#160d18}
+.showdown-missing-art{width:100%;height:100%;display:grid;place-items:center;color:#dfc992;background:linear-gradient(145deg,#162537,#351728)}
+@media(prefers-reduced-motion:reduce){.showdown-screen,.showdown-screen *,.showdown-stage-ghost{animation:none!important;transition:none!important}}

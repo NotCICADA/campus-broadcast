@@ -1,0 +1,19 @@
+.mvp-art-editor{width:min(1500px,96vw);max-height:94vh;padding:24px;background:#121c2b;color:#eef2f9;border:1px solid #435670;border-radius:16px;overflow:auto;box-shadow:0 24px 100px #0008}
+.mvp-art-editor::backdrop{background:#020814bb}
+.mvp-art-editor button,.mvp-art-editor select{color:#eef2f9;border:1px solid #435670;border-radius:7px;padding:9px 12px;font-size:14px;line-height:1.4;background:#202c40}
+.mvp-art-editor select{background:#0b1422;color-scheme:dark;min-width:0}
+.mvp-art-editor button:hover{border-color:#8a9fbd;background:#2c3b53}
+.mvp-art-editor button.primary{background:#315d90;border-color:#4b85c9}
+.mvp-art-editor button.primary:hover{background:#3a6da7}
+.mvp-art-editor button:disabled{opacity:.5;cursor:wait}
+.mvp-art-editor :is(button,select,input):focus-visible{outline:2px solid #ffce77;outline-offset:3px}
+.mvp-art-editor .quality{line-height:1.7}
+.mvp-art-editor header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}.mvp-art-editor h2{margin:0}
+.mvp-art-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.mvp-art-preview-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#281127;border:1px solid #42516a;border-radius:8px}
+.mvp-art-preview-frame iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:top left;pointer-events:none}
+.mvp-art-editor .mvp-art-fields{display:grid;gap:14px}.mvp-art-editor label{display:grid;gap:6px;font-size:14px;color:#c9d5e8}.mvp-art-editor select{width:100%}
+.mvp-art-slider-head{display:flex;justify-content:space-between;gap:12px}.mvp-art-editor input[type=range]{width:100%;padding:0;accent-color:#ffce77}.mvp-art-editor input:disabled{opacity:.4}
+.mvp-art-editor footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;border-top:1px solid #ffffff20;padding-top:16px}.mvp-art-editor [data-status]{color:#a9d7c2}.mvp-art-editor [data-status].dirty{color:#ffce77}
+.mvp-art-preview-caption{color:#a5b6cc;font-size:13px;line-height:1.6;margin:10px 0}.mvp-art-editor .button-row{margin:0}
+@media(max-width:950px){.mvp-art-editor-layout{grid-template-columns:1fr}.mvp-art-editor .mvp-art-fields{grid-template-columns:1fr 1fr}.mvp-art-editor footer{align-items:flex-start;flex-direction:column}}

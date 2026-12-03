@@ -1,0 +1,7 @@
+.draft-appearance-editor{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px;padding:14px 16px;border:1px solid #35465d;border-radius:8px;background:#101a29}
+.draft-appearance-editor>label{font-size:14px;color:#dce6f5}
+.draft-appearance-editor>input[type="range"]{width:240px;max-width:100%;padding:0;accent-color:#69bbff;cursor:pointer}
+.draft-appearance-editor>output{min-width:44px;color:#94cfff;font-variant-numeric:tabular-nums}
+.draft-appearance-editor>button{padding:8px 14px;border:1px solid #4b607a;border-radius:6px;background:#1b2b42;color:#e6efff;font:inherit;cursor:pointer}
+.draft-appearance-editor>button:hover{background:#2a4364;border-color:#79b8f3}
+.draft-appearance-editor>p{flex-basis:100%;margin:0}
