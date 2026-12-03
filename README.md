@@ -9,7 +9,7 @@ cd campus-broadcast
 npm start
 ```
 
-[打开导播台](http://127.0.0.1:8787/control.html)。OBS 浏览器源使用 http://127.0.0.1:8787/overlay.html ，建议分辨率 1920×1080。仅在可信局域网使用。
+[打开导播台](http://127.0.0.1:8787/control.html)。[打开图文层](http://127.0.0.1:8787/overlay.html)。
 
 [工作流程](工作流程.docx) · [BP 胜率表](bp-winrates.xlsx) · [完整使用说明](campus-broadcast/README.md)
 
