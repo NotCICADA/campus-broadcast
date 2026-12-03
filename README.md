@@ -2,6 +2,8 @@
 
 导播系统开发 · 知了非蝉
 
+使用导播台遇到问题，欢迎通过 B 站私信联系开发者：[知了非蝉](https://space.bilibili.com/110948288)。
+
 ## 第一次在 Windows 上使用
 
 1. 安装 [Node.js](https://nodejs.org/zh-cn/download)，选 LTS 版本。已经装过的电脑可以打开命令提示符输入 `node -v`，显示 v20 或更高版本即可。这个项目可以直接用 Node.js 启动，无需单独安装 npm 或执行 `npm install`。
